@@ -1,42 +1,38 @@
 # ET Pulse — AI-Powered Personalised News Platform
 
-> **ET AI Hackathon 2026** · Personalised news intelligence for every Indian
+> **ET Gen AI Hackathon 2026** · AI Native news experience
 
-ET Pulse delivers a personalised news briefing for every Indian — whether you're a working professional, investor, startup founder, or student. Powered by **Gemini 2.5 Flash** with Google Search grounding, an AI video anchor named **Meera** (D-ID), and a context-aware Q&A assistant.
+ET Pulse is an AI-native news intelligence platform that delivers live, personalised news briefings tailored to who you are. Professionals, investors, founders, and students each get a feed curated to their world — powered by **Gemini 2.5 Flash** for real-time grounded retrieval.
+
+What sets ET Pulse apart is **Meera** — an AI video anchor powered by D-ID — who presents your personalised briefing in a human-like broadcast format, making news feel less like something you read and more like something you experience.
 
 ---
 
 ## Features
 
-- **Personalised onboarding** — 4 personas: Working Professional, Investor, Startup Founder, and Student. Working Professionals also pick their industry for even deeper personalisation.
-- **Live news feed** — 4 articles fetched in real-time via Gemini 2.5 Flash + Google Search, uniquely tailored to each persona — markets for Investors, funding news for Founders, placements for Students.
-- **Meera — AI Anchor** — D-ID generates a personalised video briefing delivered by Meera, your named AI anchor.
-- **Ask Meera** — Semantic Q&A over today's articles powered by ChromaDB + all-MiniLM-L6-v2 embeddings.
-- **LLM Cost Tracker** — Every Gemini and D-ID call logged with tokens, latency, and estimated cost.
-- **Prefetch optimisation** — News fetch starts as soon as industry is selected, reducing perceived latency.
+### 🎯 Personalised Onboarding
+Users are segmented into four personas: **Working Professional**, **Investor**, **Startup Founder**, and **Student**. Working Professionals can also select their industry, enabling deeper contextual targeting of news.
 
----
+### 📰 Live Personalised News Feed
+News is fetched in real-time using Gemini 2.5 Flash with Google Search grounding. Each feed is dynamically curated based on user persona — market trends for investors, funding news for founders, placements and opportunities for students, and industry updates for professionals.
 
-## Project Structure
+### 🎙️ Meera — AI Video Anchor
+A personalised video briefing generated using D-ID, where Meera delivers a concise summary of the most relevant news, creating a familiar and engaging experience similar to a news broadcast.
 
-```
-et-pulse/
-├── app.py                  # Flask backend — all routes and AI logic
-├── templates/
-│   └── index.html          # Single-page frontend (onboarding + feed + video + chat)
-├── static/
-│   └── videos/             # D-ID generated .mp4 files served here
-├── requirements.txt
-├── .env.example            # Copy to .env and add your API keys
-├── .gitignore
-└── README.md
-```
+### 💬 Ask Meera — Interactive Q&A
+Users can ask questions about the news they see. The system uses semantic search (ChromaDB + MiniLM embeddings) to retrieve relevant context and generate precise answers.
+
+### 📊 LLM Cost Tracker
+Every AI call is logged with token usage, latency, and estimated cost, enabling transparency and optimisation for production scalability.
+
+### ⚡ Prefetch Optimisation
+News retrieval begins as soon as the user selects their persona/industry, significantly reducing perceived latency and improving user experience.
 
 ---
 
 ## Setup
 
-### 1. Clone and install
+### 1. Clone and Install
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/et-pulse.git
@@ -44,7 +40,7 @@ cd et-pulse
 pip install -r requirements.txt
 ```
 
-### 2. Configure API keys
+### 2. Configure API Keys
 
 ```bash
 cp .env.example .env
@@ -52,14 +48,14 @@ cp .env.example .env
 
 Edit `.env`:
 
-```
+```env
 GEMINI_API_KEY=your_gemini_api_key_here
 D_ID_API_KEY=your_d_id_api_key_here
 ```
 
-### 3. Configure D-ID avatar
+### 3. Configure D-ID Avatar
 
-In `app.py`, set your real avatar and sentiment IDs (get them from `GET /expressives/avatars`):
+In `app.py`, set your real avatar and sentiment IDs:
 
 ```python
 D_ID_AVATAR_ID    = "your_real_avatar_id"
@@ -72,7 +68,7 @@ D_ID_SENTIMENT_ID = "your_real_sentiment_id"
 python app.py
 ```
 
-Open **http://localhost:5000** in your browser.
+Open [http://localhost:5000](http://localhost:5000) in your browser.
 
 ---
 
@@ -82,11 +78,11 @@ Open **http://localhost:5000** in your browser.
 |---|---|
 | Backend | Python · Flask · Flask-CORS |
 | AI / LLM | Gemini 2.5 Flash (google-genai SDK) |
-| News grounding | Gemini Google Search tool |
-| Video anchor | D-ID Expressives API |
+| News Grounding | Gemini Google Search tool |
+| Video Anchor | D-ID Expressives API |
 | Embeddings | all-MiniLM-L6-v2 (local) · Gemini text-embedding-004 (fallback) |
-| Vector store | ChromaDB EphemeralClient (in-memory) |
-| Frontend | Vanilla JS · CSS · Playfair Display + DM Sans |
+| Vector Store | ChromaDB EphemeralClient (in-memory) |
+| Frontend | Vanilla JS · CSS |
 
 ---
 
@@ -94,25 +90,25 @@ Open **http://localhost:5000** in your browser.
 
 | Method | Endpoint | Description |
 |---|---|---|
-| POST | `/api/news` | Fetch live personalised news |
-| POST | `/api/news/prefetch` | Start news fetch in background (called on industry select) |
-| POST | `/api/video` | Trigger D-ID video generation |
-| POST | `/api/video/status` | Poll video generation status |
-| POST | `/api/ask` | Ask Meera a question (semantic Q&A) |
-| GET  | `/api/llm-log` | LLM call tracker (tokens, cost, latency) |
-| POST | `/api/clear-cache` | Clear news and video cache |
-| GET  | `/api/debug` | Full app state dump |
+| `POST` | `/api/news` | Fetch live personalised news |
+| `POST` | `/api/news/prefetch` | Start news fetch in background |
+| `POST` | `/api/video` | Trigger video generation |
+| `POST` | `/api/video/status` | Poll video status |
+| `POST` | `/api/ask` | Ask Meera questions |
+| `GET` | `/api/llm-log` | View LLM usage and cost |
+| `POST` | `/api/clear-cache` | Clear cached data |
+| `GET` | `/api/debug` | Inspect application state |
 
 ---
 
 ## Onboarding Flow
 
 ```
-Screen 1: Select persona
-    ├── Working Professional → Screen 2: Select industry → Feed
-    ├── Investor             → Feed directly
-    ├── Startup Founder      → Feed directly
-    └── Student              → Feed directly
+Select Persona
+    ├── Working Professional → Select Industry → Personalised Feed
+    ├── Investor             → Feed
+    ├── Startup Founder      → Feed
+    └── Student              → Feed
 ```
 
 ---
@@ -122,18 +118,18 @@ Screen 1: Select persona
 | Variable | Required | Description |
 |---|---|---|
 | `GEMINI_API_KEY` | Yes | Google AI Studio API key |
-| `D_ID_API_KEY` | Yes | D-ID API key for Meera video generation |
+| `D_ID_API_KEY` | Yes | D-ID API key |
 
 ---
 
 ## Notes
 
-- Videos are generated asynchronously. The frontend polls `/api/video/status` every 8 seconds.
-- ChromaDB is in-memory and resets on server restart. Articles are re-embedded on each news fetch.
-- The `static/videos/` folder is git-ignored. Generated `.mp4` files are stored locally during the session.
+- Video generation is asynchronous; the frontend polls for completion.
+- ChromaDB runs in-memory and resets on server restart.
+- News is re-fetched and re-embedded on each session for freshness and relevance.
 
 ---
 
 ## Hackathon Submission
 
-Built for the **ET AI Hackathon 2026** by the ET Pulse team.
+Built for the **ET  Gen AI Hackathon 2026** by **Team Ace of Case**.
